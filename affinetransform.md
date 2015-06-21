@@ -11,6 +11,5 @@ A string representing a common transform function.
                     scale(X,Y)
                     translate(X,Y)
 
-+-----------------:+
-| [Color >](color) |
-+------------------+
+|:-------------------------------------|-------------------------------------:|
+|                                      |                     [Color >](color) |
