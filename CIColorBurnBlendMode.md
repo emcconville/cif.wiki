@@ -2,6 +2,6 @@ CIColorBurnBlendMode
 --------------------
 Darkens the background image samples to reflect the source image samples. Source image sample values that specify white do not produce a change.
 
- -inputImage [&lt;image&gt;](image) : The image to use as an input image. For filters that also use a background image, this is the foreground image.
- -inputBackgroundImage [&lt;image&gt;](image) : The image to use as a background image.
+- \-inputImage [&lt;image&gt;](image) : The image to use as an input image. For filters that also use a background image, this is the foreground image.
+- \-inputBackgroundImage [&lt;image&gt;](image) : The image to use as a background image.
 

@@ -2,6 +2,6 @@ CIRowAverage
 ------------
 Calculates the average color for each row of the specified area in an image, returning the result in a 1D image.
 
- -inputImage [&lt;image&gt;](image) : The image to process.
- -inputExtent [&lt;vector&gt;](vector) : A rectangle that specifies the subregion of the image that you want to process. \[Default 0,0,640,80]
+- \-inputImage [&lt;image&gt;](image) : The image to process.
+- \-inputExtent [&lt;vector&gt;](vector) : A rectangle that specifies the subregion of the image that you want to process. \[Default 0,0,640,80]
 
