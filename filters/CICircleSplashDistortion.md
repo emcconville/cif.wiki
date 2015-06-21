@@ -2,7 +2,7 @@ CICircleSplashDistortion
 ------------------------
 Distorts the pixels starting at the circumference of a circle and emanating outward.
 
- -inputImage [&lt;image&gt;](../types/image.md) : The image to use as an input image. For filters that also use a background image, this is the foreground image.
- -inputRadius [&lt;number&gt;](../types/number.md) : The radius determines how many pixels are used to create the distortion. The larger the radius, wider the extent of the distortion. \[Default 150]
- -inputCenter [&lt;vector&gt;](../types/vector.md) : The x and y position to use as the center of the distortion. \[Default 150,150]
+ -inputImage [&lt;image&gt;](image) : The image to use as an input image. For filters that also use a background image, this is the foreground image.
+ -inputRadius [&lt;number&gt;](number) : The radius determines how many pixels are used to create the distortion. The larger the radius, wider the extent of the distortion. \[Default 150]
+ -inputCenter [&lt;vector&gt;](vector) : The x and y position to use as the center of the distortion. \[Default 150,150]
 

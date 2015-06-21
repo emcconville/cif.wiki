@@ -2,6 +2,6 @@ CIBoxBlur
 ---------
 Smooths or sharpens an image using a box-shaped convolution kernel.
 
- -inputImage [&lt;image&gt;](../types/image.md) : The image to use as an input image. For filters that also use a background image, this is the foreground image.
- -inputRadius [&lt;number&gt;](../types/number.md) : The radius determines how many pixels are used to create the blur. The larger the radius, the blurrier the result. \[Default 10]
+ -inputImage [&lt;image&gt;](image) : The image to use as an input image. For filters that also use a background image, this is the foreground image.
+ -inputRadius [&lt;number&gt;](number) : The radius determines how many pixels are used to create the blur. The larger the radius, the blurrier the result. \[Default 10]
 
