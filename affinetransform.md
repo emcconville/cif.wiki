@@ -14,7 +14,9 @@ A string representing a common transform function.
 
 ## Example Usage
 
-    cif CIAffineTile -inputImage input.png -inputTransform 'scale(15,5)' output.png
+    cif CIAffineTile -inputImage input.png \
+                     -inputTransform 'scale(15,5)' \
+                     -outputImage output.png
 
 - - -
 
