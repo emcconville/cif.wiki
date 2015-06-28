@@ -1,4 +1,4 @@
-# Types
+# Input Data Types
 
 - [Affine Transform](affinetransform)
 - [Color](color)
