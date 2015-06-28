@@ -11,6 +11,11 @@ A string representing a common transform function.
                     scale(X,Y)
                     translate(X,Y)
 
+
+## Example Usage
+
+    cif CIAffineTile -inputImage input.png -inputTransform 'scale(15,5)' output.png
+
 - - -
 
 *Next:* [Color >](color)
