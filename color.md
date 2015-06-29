@@ -2,7 +2,7 @@
 
 Color input can be given in a few formats. Hexadecimal and color names are the most common, but color functions for RGB & HSL are supported.
 
-## Color formats
+## Example Color Formats
 
 
 - Hex-triplet
@@ -41,6 +41,15 @@ Color input can be given in a few formats. Hexadecimal and color names are the m
 ~~~
   cyan
 ~~~
+
+> Note: all colors, except color names, should be quoted/escaped from bash interpreter.
+
+# Example Usage:
+
+    cif -filter CIConstantColorGenerator \
+        -inputColor "hsl(180, 100%, 50%)" \
+        -size 200x2000 \
+        -outputImage cyan.png
 
 - - -
 
