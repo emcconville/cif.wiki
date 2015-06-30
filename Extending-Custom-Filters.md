@@ -4,6 +4,8 @@ The `cif` utility can load & run custom Core Image Filters. `Cif` will search th
 - System directory `/Library/Application Support/cif/Filters/`
 - Network Mount directory `/Network/Library/Application Support/cif/Filters/`
 
+To create a bundle, you would need to use Xcode to generate a new "Bundle" project, provide the basic Kernel script, Obj-C endpoints, and some very light meta info.
+
 ## Creating a Kernel
 
 ```c
@@ -38,38 +40,43 @@ static CIKernel * chromaKeyKernel = nil;
 @implementation MyChromeKeyFilter
 
 /**
+ ~~ OPTIONAL ~~
  Initialize class method communicates to CIF what this filter does.
+ The meta-information here populates the help/list display text.
  */
 +(void) initialize
 {
   NSDictionary *attributes = @{
-    kCIAttributeFilterCategories: @[
-      kCICategoryVideo,
-      kCICategoryStillImage,
-      kCICategoryCompositeOperation,
-      kCICategoryColorEffect,
-      kCICategoryNonSquarePixels],
+    // Display name (should be the same as CIFilter class)
     kCIAttributeFilterDisplayName: @"MyChromeKeyFilter",
-    kCIAttributeDescription : @"Classic Chroma key algo",
-    kCIAttributeFilterName : @"MyChromeKeyFilter"};
-    // Register filter to populate CIF run-time
-    [CIFilter registerFilterName:@"MyChromeKeyFilter" constructor:(id<CIFilterConstructor>)self classAttributes:attributes];
-}
-
--(id)init
-{
-    if (chromaKeyKernel == nil) {
-        // Load kernel code
-        NSBundle * bundle = [NSBundle bundleForClass:[self class]];
-        NSString * path = [bundle pathForResource:@"chromaKeyKernel" ofType:@"cikernel"];
-        NSString * code = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil];
-        NSArray * kernels = [CIKernel kernelsWithString:code];
-        chromaKeyKernel = kernels[0];
-    }
-    return [super init];
+    kCIAttributeFilterName : @"MyChromeKeyFilter",
+    // Description
+    kCIAttributeDescription : @"Classic Chroma key algo"
+  };
+  // Register filter to populate CIF run-time
+  [CIFilter registerFilterName:@"MyChromeKeyFilter" constructor:(id<CIFilterConstructor>)self classAttributes:attributes];
 }
 
 /**
+  ~~ REQUIRED ~~
+  Read the kernel script into memory before working with
+  class instance. (Better ways exists)
+ */
+-(id)init
+{
+  if (chromaKeyKernel == nil) {
+    // Load kernel code
+    NSBundle * bundle = [NSBundle bundleForClass:[self class]];
+    NSString * path = [bundle pathForResource:@"chromaKeyKernel" ofType:@"cikernel"];
+    NSString * code = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil];
+    NSArray * kernels = [CIKernel kernelsWithString:code];
+    chromaKeyKernel = kernels[0];
+  }
+  return [super init];
+}
+
+/**
+ ~~ REQUIRED ~~
  This method communicates what the behavior of the user input values should be.
  Ensure all `kCIAttributeClass' values are standard
   - CIColor
@@ -91,7 +98,10 @@ static CIKernel * chromaKeyKernel = nil;
           kCIAttributeClass : @"CIVector"}};
 }
 
-
+/**
+  ~~ Required ~~
+  Collect/verify arguments, and execute kernel script.
+ */
 - (CIImage *)outputImage
 {
     CGRect extent = [inputImage extent];
@@ -104,4 +114,34 @@ static CIKernel * chromaKeyKernel = nil;
 ```
 
 ## Loading the CIFilter into the Bundle
+If you only have a single filter, add the class name to the Bundle info as "Principal class". `Cif` assumes that each bundle's principal class is able to register any CIFilter. If your bundle has more than one filter, than create a simple generic "main" class to register other CIFilters.
 
+```objc
+// MyMain.m
+#import "TomFilter.h"
+#import "DickFilter.h"
+#import "HarryFilter.h"
+@implementation MyMain
+-(id) init
+{
+  [TomFilter class];
+  [DickFilter class];
+  [HarryFilter class];
+  return [super init];
+}
+@end
+```
+
+Build the bundle, and copy it to cif/Filters directory (listed above.)  Run the following commands to test
+
+    cif list
+
+Your filter should be present in the list of available filters.
+
+    cif list MyChromeKeyFilter
+
+Expect to see the descriptive information given by MyChromeKeyFilter::initialize & MyChromeKeyFilter::customAttributes methods.
+
+And finally, run your custom kernel
+
+    cif MyChromeKeyFilter -inputImage greenscreen.jpg -inputConstants 0.9,1.23,0.89 transparent.png
