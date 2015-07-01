@@ -122,12 +122,11 @@ If you only have a single filter, add the class name to the Bundle info as "Prin
 #import "DickFilter.h"
 #import "HarryFilter.h"
 @implementation MyMain
--(id) init
++(void) initialize
 {
   [TomFilter class];
   [DickFilter class];
   [HarryFilter class];
-  return [super init];
 }
 @end
 ```
