@@ -99,7 +99,7 @@ static CIKernel * chromaKeyKernel = nil;
 }
 
 /**
-  ~~ Required ~~
+  ~~ REQUIRED ~~
   Collect/verify arguments, and execute kernel script.
  */
 - (CIImage *)outputImage
