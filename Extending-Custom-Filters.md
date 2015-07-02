@@ -54,7 +54,9 @@ static CIKernel * chromaKeyKernel = nil;
     kCIAttributeDescription : @"Classic Chroma key algo"
   };
   // Register filter to populate CIF run-time
-  [CIFilter registerFilterName:@"MyChromeKeyFilter" constructor:(id<CIFilterConstructor>)self classAttributes:attributes];
+  [CIFilter registerFilterName:@"MyChromeKeyFilter"
+                   constructor:(id<CIFilterConstructor>)self
+               classAttributes:attributes];
 }
 
 /**
@@ -67,8 +69,11 @@ static CIKernel * chromaKeyKernel = nil;
   if (chromaKeyKernel == nil) {
     // Load kernel code
     NSBundle * bundle = [NSBundle bundleForClass:[self class]];
-    NSString * path = [bundle pathForResource:@"chromaKeyKernel" ofType:@"cikernel"];
-    NSString * code = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil];
+    NSString * path = [bundle pathForResource:@"chromaKeyKernel"
+                                       ofType:@"cikernel"];
+    NSString * code = [NSString stringWithContentsOfFile:path
+                                                encoding:NSUTF8StringEncoding
+                                                   error:nil];
     NSArray * kernels = [CIKernel kernelsWithString:code];
     chromaKeyKernel = kernels[0];
   }
@@ -106,7 +111,10 @@ static CIKernel * chromaKeyKernel = nil;
 {
     CGRect extent = [inputImage extent];
     CISampler * src = [CISampler samplerWithImage: inputImage];
-    CIImage * result = [self apply:chromaKeyKernel, src, inputConstants, nil];
+    CIImage * result = [self apply:chromaKeyKernel,
+                                   src,
+                                   inputConstants,
+                                   nil];
     return [result imageByCroppingToRect:extent];
 }
 @end
